@@ -6,9 +6,9 @@ export class CourseService {
         return{ message:"All course fetched",data:[]};
     }
     getCourseById(id:string){
-        return {message:`course fetched ${id}`};
+        return {message:'course fetched',id:id};
     }
     createCourse(name:string,code:string){
-        return {message:"course created",data:{name,code}}
+        return {message:"course created",data:{name,code}};
     }
 }
