@@ -1,13 +1,21 @@
-import { Injectable } from '@nestjs/common';
+import { forwardRef, Inject, Injectable } from '@nestjs/common';
 import { CourseService } from '../course/course.service.js';
+import { NotificationService } from '../notification/notification.service.js';
 
 @Injectable()
 export class EnrollmentService {
-    constructor(private readonly courseservice:CourseService){}
-
+    constructor(
+        private readonly courseservice:CourseService,
+        @Inject(forwardRef(()=>NotificationService))
+        private notificationservice:any, //NotificationService,
+    ){}
+   
+  
     enrollStudents(studentName:string,courseId:string){
         const course =  this.courseservice.getCourseById(courseId);
-        return {message:'student enrolled succesfully',student:studentName,course:course};
+
+        const notify = this.notificationservice.sendNotification(studentName,"Enrollment done")
+        return {message:'student enrolled succesfully',student:studentName,course:course,notification:notify};
     }
 
     getEnrollments(){
