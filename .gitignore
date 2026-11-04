@@ -2,3 +2,5 @@ node_modules/
 dist/
 course-management-api/node_modules/
 course-management-api/dist/
+product-management-api/node_modules/
+product-management-api/dist/
