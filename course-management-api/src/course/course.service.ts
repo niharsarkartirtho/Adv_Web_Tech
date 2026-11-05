@@ -1,28 +1,45 @@
 import { Injectable } from '@nestjs/common';
+import { CreateCourseDto } from './dto/create-course.dto.js';
+import { UpdateCourseDto } from './dto/update-course.dto.js';
 
 @Injectable()
 export class CourseService {
-    getAllCourses(): string {
-        return 'get all course from the service';
-    }
+  getAllCourses() {
+    return { message: 'All course fetched succesfully', data: [] };
+  }
 
-  getCourseById(id: string): string {
-        return `get course with id :${id} - from service`;
-    }
+  getCourseById(id: string) {
+    return { message: 'Course fetched succesfully', id: id };
+  }
 
-  createCourse(): string {
-        return "crete course - from service";
-    }
+  createCourse(dto: CreateCourseDto) {
+    const course = {
+      message: 'Course created succesfully',
+      data: dto,
+    };
+    return course;
+  }
 
-  updateCourse(id: string): string {
-        return `update course ${id} - from service`;
-    }
+  updateCourse(id: string, dto: UpdateCourseDto) {
+    return {
+      message: 'Course updated succesfully',
+      id: id,
+      data: dto,
+    };
+  }
 
-  patchCourse(id: string): string {
-        return `patch course ${id} - from service`;
-    }
+  patchCourse(id: string, dto: UpdateCourseDto) {
+    return {
+      message: 'Course patched succesfully',
+      id: id,
+      updatedFields: dto,
+    };
+  }
 
-  deleteCourse(id: string): string {
-        return `delete course ${id} -from service`;
-    }
+  deleteCourse(id: string) {
+    return {
+      message: 'course delted succesfully',
+      id: id,
+    };
+  }
 }
