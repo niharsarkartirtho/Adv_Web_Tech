@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111827;
+  color: white;
+}
+
+.header {
+  padding: 16px;
+  background: #065870;
+  text-align: center;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+
+.nav a {
+  color: white;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.stat_badge {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.studentcard {
+  flex: 1 1 250px;
+  padding: 16px;
+  background: #065870;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.studentcard img {
+  width: 80px;
+  height: 80px;
+}

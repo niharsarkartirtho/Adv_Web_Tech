@@ -1,0 +1,103 @@
+import './App.css'
+import { DashBoard } from './components/DashBoard'
+import { StatBadge } from './components/StatBadge'
+import { StudentCard } from './components/StudentCard'
+
+type Student = {
+  name: string;
+  id: string;
+  cgpa: number;
+  avatar: string;
+  major: string;
+  credits: number;
+  courses: { name: string; color: string }[];
+};
+
+const stu1: Student = {
+  name: "Nihar",
+  id: "101",
+  cgpa: 0,
+  avatar: "https://i.pravatar.cc/150?img=46",
+  major: "Computer Science",
+  credits: 90,
+  courses: [
+    { name: "Data Structures", color: "#6366f1" },
+    { name: "Databases", color: "#14b8a6" },
+  ],
+};
+
+const stu2: Student = {
+  name: "Tirtho",
+  id: "102",
+  cgpa: 3.4,
+  avatar: "https://i.pravatar.cc/150?img=12",
+  major: "Software Engineering",
+  credits: 84,
+  courses: [
+    { name: "OOP", color: "#f59e0b" },
+    { name: "Web Tech", color: "#3b82f6" },
+  ],
+};
+
+const stu3: Student = {
+  name: "Sagor",
+  id: "103",
+  cgpa: 3.9,
+  avatar: "https://i.pravatar.cc/150?img=30",
+  major: "Data Science",
+  credits: 102,
+  courses: [
+    { name: "Machine Learning", color: "#8b5cf6" },
+    { name: "Statistics", color: "#10b981" },
+  ],
+};
+
+const stu4: Student = {
+  name: "Priyonto",
+  id: "104",
+  cgpa: 3.2,
+  avatar: "https://i.pravatar.cc/150?img=15",
+  major: "Electrical Engineering",
+  credits: 78,
+  courses: [
+    { name: "Circuits", color: "#f97316" },
+    { name: "Signals", color: "#0ea5e9" },
+  ],
+};
+
+const stu5: Student = {
+  name: "Kaushik",
+  id: "105",
+  cgpa: 4.0,
+  avatar: "https://i.pravatar.cc/150?img=33",
+  major: "Electrical Engineering",
+  credits: 78,
+  courses: [
+    { name: "Circuits", color: "#f97316" },
+    { name: "Signals", color: "#0ea5e9" },
+  ],
+};
+
+const students: Student[] = [stu1, stu2, stu3, stu4, stu5];
+function App() {
+
+  return (
+    <>
+    <DashBoard title={"AIUB Student Dashboard"} tagline={"Wellcome to AIUB student dashboard  Where Leaders are Created"}></DashBoard>
+    <div className='container'>
+      <StatBadge label='Total Students' value={students.length}></StatBadge>
+
+      <div className='cards'>
+        {
+        students.map((student) =>(
+          <StudentCard key={student.id} name={student.name} id={student.id} avatar={student.avatar} cgpa={student.cgpa} major={student.major} credits={student.credits} courses={student.courses}></StudentCard>
+        ))
+        }
+      </div>
+
+    </div>
+    </>
+  )
+}
+
+export default App
