@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import './App.css'
 import { DashBoard } from './components/DashBoard'
 import { StatBadge } from './components/StatBadge'
 import { StudentCard } from './components/StudentCard'
+import { SearchBar } from './components/SearchBar';
 
 type Student = {
   name: string;
@@ -78,23 +80,45 @@ const stu5: Student = {
   ],
 };
 
-const students: Student[] = [stu1, stu2, stu3, stu4, stu5];
+const Students: Student[] = [stu1, stu2, stu3, stu4, stu5];
 function App() {
 
+  const [students, setstudents] = useState<Student[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setstudents(Students);
+      setLoading(false);
+    }, 1500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+
+  const [searchQuery,setSearchChange] =  useState("");
+
+  const filteredStudents = students.filter(
+  (student) =>
+    student.name.toLowerCase().includes(searchQuery.toLowerCase())
+);
   return (
     <>
     <DashBoard title={"AIUB Student Dashboard"} tagline={"Wellcome to AIUB student dashboard  Where Leaders are Created"}></DashBoard>
     <div className='container'>
-      <StatBadge label='Total Students' value={students.length}></StatBadge>
+      <StatBadge label="Total Students" value={filteredStudents.length} />
+      <SearchBar searchQuery={searchQuery} OnSearchChange={setSearchChange} />
+      {loading ? (<div className='spiner'></div>) : (
 
       <div className='cards'>
         {
-        students.map((student) =>(
+        filteredStudents.map((student) =>(
           <StudentCard key={student.id} name={student.name} id={student.id} avatar={student.avatar} cgpa={student.cgpa} major={student.major} credits={student.credits} courses={student.courses}></StudentCard>
         ))
         }
-      </div>
-
+        {filteredStudents.length === 0 && <p>No students found.</p>}
+      </div>)}
+        
     </div>
     </>
   )
