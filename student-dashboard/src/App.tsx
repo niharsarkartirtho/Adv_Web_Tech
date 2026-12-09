@@ -4,6 +4,7 @@ import { DashBoard } from './components/DashBoard'
 import { StatBadge } from './components/StatBadge'
 import { StudentCard } from './components/StudentCard'
 import { SearchBar } from './components/SearchBar';
+import { SortControls, type SortOption } from './components/SortControls';
 
 type Student = {
   name: string;
@@ -85,6 +86,8 @@ function App() {
 
   const [students, setstudents] = useState<Student[]>([]);
   const [loading, setLoading] = useState(true);
+  const [favoriteIds, setFavoriteIds] = useState<Set<string>>(() => new Set());
+  const [sortOption, setSortOption] = useState<SortOption>('default');
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -102,21 +105,43 @@ function App() {
   (student) =>
     student.name.toLowerCase().includes(searchQuery.toLowerCase())
 );
+
+  const displayedStudents = [...filteredStudents].sort((first, second) => {
+    if (sortOption === 'name') return first.name.localeCompare(second.name);
+    if (sortOption === 'gpa') return second.cgpa - first.cgpa;
+    return 0;
+  });
+
+  useEffect(() => {
+    const count = displayedStudents.length;
+    document.title = `Dashboard — ${count} Student${count === 1 ? '' : 's'}`;
+  }, [displayedStudents.length]);
+
+  const handleFavoriteChange = (id: string, isFavorite: boolean) => {
+    setFavoriteIds((currentFavorites) => {
+      const nextFavorites = new Set(currentFavorites);
+      if (isFavorite) nextFavorites.add(id);
+      else nextFavorites.delete(id);
+      return nextFavorites;
+    });
+  };
+
   return (
     <>
-    <DashBoard title={"AIUB Student Dashboard"} tagline={"Wellcome to AIUB student dashboard  Where Leaders are Created"}></DashBoard>
+    <DashBoard title={"AIUB Student Dashboard"} tagline={"Wellcome to AIUB student dashboard  Where Leaders are Created"} favoriteCount={favoriteIds.size}></DashBoard>
     <div className='container'>
       <StatBadge label="Total Students" value={filteredStudents.length} />
       <SearchBar searchQuery={searchQuery} OnSearchChange={setSearchChange} />
+      <SortControls sortOption={sortOption} onSortChange={setSortOption} />
       {loading ? (<div className='spiner'></div>) : (
 
       <div className='cards'>
         {
-        filteredStudents.map((student) =>(
-          <StudentCard key={student.id} name={student.name} id={student.id} avatar={student.avatar} cgpa={student.cgpa} major={student.major} credits={student.credits} courses={student.courses}></StudentCard>
+        displayedStudents.map((student) =>(
+          <StudentCard key={student.id} name={student.name} id={student.id} avatar={student.avatar} cgpa={student.cgpa} major={student.major} credits={student.credits} courses={student.courses} isFavorite={favoriteIds.has(student.id)} onFavoriteChange={handleFavoriteChange}></StudentCard>
         ))
         }
-        {filteredStudents.length === 0 && <p>No students found.</p>}
+        {displayedStudents.length === 0 && <p>No students found.</p>}
       </div>)}
         
     </div>

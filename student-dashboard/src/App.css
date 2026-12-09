@@ -40,6 +40,7 @@ body {
 }
 
 .studentcard {
+  position: relative;
   flex: 1 1 250px;
   padding: 16px;
   background: #065870;
@@ -50,6 +51,48 @@ body {
 .studentcard img {
   width: 80px;
   height: 80px;
+}
+
+.favorite_button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #e5e7eb;
+  color: #111827;
+  cursor: pointer;
+}
+
+.favorite_button.is_favorite {
+  background: #facc15;
+  color: #111827;
+}
+
+.favorite_count {
+  margin-top: 8px;
+}
+
+.sort_controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.sort_controls button {
+  padding: 8px 12px;
+  border: 1px solid #065870;
+  border-radius: 6px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.sort_controls button.active {
+  background: #065870;
 }
 
 .spiner{
